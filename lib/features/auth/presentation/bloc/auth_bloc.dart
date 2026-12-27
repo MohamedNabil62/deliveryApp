@@ -1,13 +1,12 @@
 
 import 'package:bloc/bloc.dart';
-import 'package:delivery/core/network/local_storage.dart';
-import 'package:delivery/features/auth/domain/entites/driver_login_entity.dart';
-import 'package:delivery/features/auth/domain/entites/login_entity.dart';
+import 'package:delivery/features/auth/domain/entities/driver_login_entity.dart';
+import 'package:delivery/features/auth/domain/entities/login_entity.dart';
 import 'package:delivery/features/auth/domain/usecases/driver_login_usecase.dart';
 import 'package:delivery/features/auth/domain/usecases/login_usecase.dart';
 import 'package:equatable/equatable.dart';
 
-import 'package:delivery/core/errors/fauilers.dart';
+import 'package:delivery/core/errors/failures.dart';
 import 'package:flutter/cupertino.dart';
 
 part 'auth_event.dart';
@@ -45,7 +44,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       emit(AuthLoadingState());
       var result = await driverLoginUseCase.call(event.driver_No, event.password);
 
-      emit(result.fold((l) => AuthErrorState(message:l is ConnectionFailure?'يرجى التأكد من الاتصال بالانترنت': l is FirebaseFailure?'رقم السائق غير صحيح ':l.toString()), (r) {
+      emit(result.fold((l) => AuthErrorState(message:l is ConnectionFailure?'يرجى التأكد من الاتصال بالانترنت': l is ServerFailure?'رقم السائق غير صحيح ':l.toString()), (r) {
         driverLoginEntity = r;
         if(r.token.isNotEmpty) {
           return DriverAuthSuccessState(loginEntity: driverLoginEntity);}

@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
-import 'package:delivery/core/errors/fauilers.dart';
-import 'package:delivery/features/home/domain/entites/add_order_entity.dart';
-import 'package:delivery/features/home/domain/repository/home_reposirory.dart';
+import 'package:delivery/core/errors/failures.dart';
+import 'package:delivery/features/home/domain/entities/add_order_entity.dart';
+import 'package:delivery/features/home/domain/repository/home_repository.dart';
 
 class AddOrderUseCase {
   final HomeRepository homeRepository;

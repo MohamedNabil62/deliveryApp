@@ -1,7 +1,7 @@
 import 'package:delivery/core/app_colors.dart';
 import 'package:delivery/core/app_sizes.dart';
 import 'package:delivery/core/app_widgets.dart';
-import 'package:delivery/core/extentions/add_seperator_extention.dart';
+import 'package:delivery/core/extensions/add_separator_extension.dart';
 import 'package:delivery/core/network/local_storage.dart';
 import 'package:delivery/features/home/presentation/bloc/home_bloc.dart';
 import 'package:flutter/material.dart';
@@ -90,7 +90,6 @@ class StaffHomeScreen extends StatelessWidget {
                                                       TextButton(
                                                           onPressed: () async {
                                                             homeBloc.add(StaffLogOutEvent());
-                                                            print(homeBloc.state.toString());
                                                             Navigator.popAndPushNamed(
                                                                     context,
                                                                     AppRoutes

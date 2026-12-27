@@ -1,6 +1,6 @@
 // import 'package:rooms/core/index.dart';
 // import 'package:rooms/features/home/presentation/manager/home_bloc.dart';
-import 'package:delivery/core/extentions/add_seperator_extention.dart';
+import 'package:delivery/core/extensions/add_separator_extension.dart';
 import 'package:delivery/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,8 +17,8 @@ class BuildTextField extends StatelessWidget {
   final TextInputType inputType;
   final bool isSecure;
   final bool isLabel;
-  Widget? prefix;
-  Widget? suffix;
+  final Widget? prefix;
+  final Widget? suffix;
 
   BuildTextField({super.key,
      this.labelText,
@@ -63,12 +63,12 @@ class BuildTextField extends StatelessWidget {
 class CustomAppTextField extends StatelessWidget {
   final TextEditingController controller;
   final bool isSecure;
-  bool? hasPrefix = false;
+  final bool? hasPrefix;
   final Widget? prefix;
   final Widget? suffix;
   final String hintText;
   final TextInputType textInputType;
-  String? Function(String?)? validator;
+  final String? Function(String?)? validator;
 
   @override
   Widget build(BuildContext context) {
@@ -116,7 +116,7 @@ class CustomAppTextField extends StatelessWidget {
     required this.isSecure,
     this.prefix,
     this.suffix,
-    this.hasPrefix,
+    this.hasPrefix = false,
     this.validator,
     required this.hintText,
     required this.textInputType,
@@ -127,7 +127,7 @@ class CustomAppButton extends StatelessWidget {
   final void Function()? onPressed;
   final Widget? widget;
   final String? text;
-  bool? isText = true;
+  final bool? isText;
 
   @override
   Widget build(BuildContext context) {

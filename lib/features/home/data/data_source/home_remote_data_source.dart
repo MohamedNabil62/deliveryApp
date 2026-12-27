@@ -1,4 +1,4 @@
-import 'package:delivery/core/errors/fauilers.dart';
+import 'package:delivery/core/errors/exceptions.dart';
 import 'package:delivery/features/home/data/model/add_order_model.dart';
 import 'package:delivery/features/home/data/model/orders_model.dart';
 import 'package:dio/dio.dart';
@@ -34,7 +34,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
   }
 
      else{
-       throw ServerFailure();
+       throw ServerException();
     }
   }
 
@@ -58,7 +58,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
   }
 
   else{
-    throw ServerFailure();
+    throw ServerException();
   }
   }
 
@@ -82,7 +82,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource{
     }
 
     else{
-      throw ServerFailure();
+      throw ServerException();
     }
   }
 

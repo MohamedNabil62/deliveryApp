@@ -1,13 +1,13 @@
 import 'package:delivery/core/network/network_info.dart';
 import 'package:delivery/features/auth/data/remote/data_sources/auth_remote_data_source.dart';
-import 'package:delivery/features/auth/data/repository/auth_repositoryImp.dart';
+import 'package:delivery/features/auth/data/repository/auth_repository_impl.dart';
 import 'package:delivery/features/auth/domain/repository/auth_repository.dart';
 import 'package:delivery/features/auth/domain/usecases/driver_login_usecase.dart';
 import 'package:delivery/features/auth/domain/usecases/login_usecase.dart';
 import 'package:delivery/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:delivery/features/home/data/data_source/home_remote_data_source.dart';
-import 'package:delivery/features/home/data/repository/home_repositoryImp.dart';
-import 'package:delivery/features/home/domain/repository/home_reposirory.dart';
+import 'package:delivery/features/home/data/repository/home_repository_impl.dart';
+import 'package:delivery/features/home/domain/repository/home_repository.dart';
 import 'package:delivery/features/home/domain/usecases/add_order_usecase.dart';
 import 'package:delivery/features/home/domain/usecases/show_orders_usecase.dart';
 import 'package:delivery/features/home/domain/usecases/show_staff_orders_usecase.dart';

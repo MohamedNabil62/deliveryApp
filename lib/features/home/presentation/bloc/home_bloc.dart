@@ -1,9 +1,9 @@
 
 
 import 'package:bloc/bloc.dart';
-import 'package:delivery/features/auth/domain/entites/driver_login_entity.dart';
-import 'package:delivery/features/home/domain/entites/add_order_entity.dart';
-import 'package:delivery/features/home/domain/entites/order_entity.dart';
+import 'package:delivery/features/auth/domain/entities/driver_login_entity.dart';
+import 'package:delivery/features/home/domain/entities/add_order_entity.dart';
+import 'package:delivery/features/home/domain/entities/order_entity.dart';
 import 'package:delivery/features/home/domain/usecases/add_order_usecase.dart';
 import 'package:delivery/features/home/domain/usecases/show_orders_usecase.dart';
 import 'package:delivery/features/home/domain/usecases/show_staff_orders_usecase.dart';
@@ -11,7 +11,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart'; // alias for date formatting
 
-import '../../../../core/errors/fauilers.dart';
+import '../../../../core/errors/failures.dart';
 import '../../../../core/network/local_storage.dart';
 
 part 'home_event.dart';
@@ -86,7 +86,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                     ? 'يرجى التأكد من الاتصال بالانترنت'
                     : 'لا يوجد طلبات لعرضها'), (r) {
           orderEntity = r;
-          orderEntity.orderData = r.orderData;
           if (r.status == true) {
             return ShowOrdersSuccessState(orderEntity: r.orderData!);
           } else {
@@ -105,7 +104,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                     ? 'يرجى التأكد من الاتصال بالانترنت'
                     : 'لا يوجد طلبات لعرضها'), (r) {
           orderEntity = r;
-          orderEntity.orderData = r.orderData;
           if (r.status == true) {
             return ShowStaffOrdersSuccessState(orderEntity: r.orderData!);
           } else {
@@ -127,7 +125,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       if (event is EndDatePickedEvent) {
         final formattedDate = DateFormat('yyyy-MM-dd').format(event.pickedDate);
         endDateController.text = formattedDate;
-        emit(StartDatePickedState(endDateController.text));
+        emit(EndDatePickedState(endDateController.text));
       }
       if(event is StaffLogOutEvent){
         SharedPrefs.removeData(key: 'token');

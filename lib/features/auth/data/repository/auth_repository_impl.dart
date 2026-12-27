@@ -1,10 +1,11 @@
 
 import 'package:dartz/dartz.dart';
-import 'package:delivery/core/errors/fauilers.dart';
+import 'package:delivery/core/errors/exceptions.dart';
+import 'package:delivery/core/errors/failures.dart';
 import 'package:delivery/core/network/network_info.dart';
 import 'package:delivery/features/auth/data/remote/data_sources/auth_remote_data_source.dart';
-import 'package:delivery/features/auth/domain/entites/driver_login_entity.dart';
-import 'package:delivery/features/auth/domain/entites/login_entity.dart';
+import 'package:delivery/features/auth/domain/entities/driver_login_entity.dart';
+import 'package:delivery/features/auth/domain/entities/login_entity.dart';
 import 'package:delivery/features/auth/domain/repository/auth_repository.dart';
 import 'package:dio/dio.dart';
 
@@ -26,8 +27,10 @@ class AuthRepositoryImpl implements AuthRepository{
         await authRemoteDataSource.login(email, password);
 
         return Right(response);
-      } on DioException catch(e){
-        return Left(FirebaseFailure(errorMessage: '${e.response?.data['message'].toString()}'));
+      } on ServerException {
+        return const Left(ServerFailure(errorMessage: 'The server returned an unexpected response.'));
+      } on DioException catch (e) {
+        return Left(ServerFailure(errorMessage: '${e.response?.data['message'].toString()}'));
       }
     }
 
@@ -43,8 +46,10 @@ class AuthRepositoryImpl implements AuthRepository{
         await authRemoteDataSource.driverLogin(driver_No, password);
 
         return Right(response);
-      } on DioException catch(e){
-        return Left(FirebaseFailure(errorMessage: '${e.response?.data['message'].toString()}'));
+      } on ServerException {
+        return const Left(ServerFailure(errorMessage: 'The server returned an unexpected response.'));
+      } on DioException catch (e) {
+        return Left(ServerFailure(errorMessage: '${e.response?.data['message'].toString()}'));
 
 
       }

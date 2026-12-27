@@ -1,9 +1,9 @@
-import 'package:delivery/features/auth/domain/entites/driver_login_entity.dart';
+import 'package:delivery/features/auth/domain/entities/driver_login_entity.dart';
 import 'package:equatable/equatable.dart';
 
 class OrderEntity extends Equatable{
 final bool status;
- List<OrderDataEntity>? orderData;
+ final List<OrderDataEntity>? orderData;
  OrderEntity({required this.status, this.orderData});
   @override
   List<Object?> get props => [status, orderData];
@@ -60,4 +60,4 @@ class Team extends Equatable{
   });
 
   @override
-  List<Object?> get props => [];}
+  List<Object?> get props => [id, name, staffNames, userId, createdAt, updatedAt];}

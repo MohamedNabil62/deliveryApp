@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
-import 'package:delivery/features/home/domain/entites/order_entity.dart';
+import 'package:delivery/features/home/domain/entities/order_entity.dart';
 
-import '../../../../core/errors/fauilers.dart';
-import '../repository/home_reposirory.dart';
+import '../../../../core/errors/failures.dart';
+import '../repository/home_repository.dart';
 
 class ShowStaffOrdersUsecase{
   final HomeRepository homeRepository;

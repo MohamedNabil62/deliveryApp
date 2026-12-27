@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:delivery/core/errors/fauilers.dart';
-import 'package:delivery/features/auth/domain/entites/driver_login_entity.dart';
+import 'package:delivery/core/errors/failures.dart';
+import 'package:delivery/features/auth/domain/entities/driver_login_entity.dart';
 import 'package:delivery/features/auth/domain/repository/auth_repository.dart';
 
 class DriverLoginUseCase{

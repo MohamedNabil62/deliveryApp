@@ -1,10 +1,11 @@
 import 'package:dartz/dartz.dart';
-import 'package:delivery/core/errors/fauilers.dart';
+import 'package:delivery/core/errors/exceptions.dart';
+import 'package:delivery/core/errors/failures.dart';
 import 'package:delivery/core/network/network_info.dart';
 import 'package:delivery/features/home/data/data_source/home_remote_data_source.dart';
-import 'package:delivery/features/home/domain/entites/add_order_entity.dart';
-import 'package:delivery/features/home/domain/entites/order_entity.dart';
-import 'package:delivery/features/home/domain/repository/home_reposirory.dart';
+import 'package:delivery/features/home/domain/entities/add_order_entity.dart';
+import 'package:delivery/features/home/domain/entities/order_entity.dart';
+import 'package:delivery/features/home/domain/repository/home_repository.dart';
 import 'package:dio/dio.dart';
 
 class HomeRepositoryImpl extends HomeRepository{
@@ -24,8 +25,10 @@ class HomeRepositoryImpl extends HomeRepository{
         final response =
         await homeRemoteDataSource.addOrder(date, description_one, staff_names);
         return Right(response);
-      } on DioException catch(e) {
-        return Left(FirebaseFailure(errorMessage: '${e.response?.data['message'].toString()}'));
+      } on ServerException {
+        return const Left(ServerFailure(errorMessage: 'The server returned an unexpected response.'));
+      } on DioException catch (e) {
+        return Left(ServerFailure(errorMessage: '${e.response?.data['message'].toString()}'));
       }
     }
 
@@ -40,8 +43,10 @@ class HomeRepositoryImpl extends HomeRepository{
         final response =
         await homeRemoteDataSource.showOrders(start_at, end_at);
         return Right(response);
-      } on DioException catch(e) {
-        return Left(FirebaseFailure(errorMessage: '${e.response?.data.toString()}'));
+      } on ServerException {
+        return const Left(ServerFailure(errorMessage: 'The server returned an unexpected response.'));
+      } on DioException catch (e) {
+        return Left(ServerFailure(errorMessage: '${e.response?.data.toString()}'));
       }
     }
 
@@ -56,8 +61,10 @@ class HomeRepositoryImpl extends HomeRepository{
         final response =
             await homeRemoteDataSource.showStaffOrders(start_at, end_at);
         return Right(response);
-      } on DioException catch(e) {
-        return Left(FirebaseFailure(errorMessage: '${e.response?.data['message'].toString()}'));
+      } on ServerException {
+        return const Left(ServerFailure(errorMessage: 'The server returned an unexpected response.'));
+      } on DioException catch (e) {
+        return Left(ServerFailure(errorMessage: '${e.response?.data['message'].toString()}'));
       }
     }
 

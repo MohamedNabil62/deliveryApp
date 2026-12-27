@@ -17,50 +17,53 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
-
     super.initState();
+    // The delay belongs here: build() runs again on every rebuild, so a timer
+    // started there fired once per rebuild and pushed a new route each time.
+    Future.delayed(const Duration(seconds: 5), _openNextScreen);
   }
 
+  void _openNextScreen() {
+    if (!mounted) return;
+
+    final isDriverLogged = SharedPrefs.getData(key: 'driver_token');
+    final isLogged = SharedPrefs.getData(key: 'token');
+
+    final String route;
+    if (isDriverLogged != null) {
+      route = AppRoutes.home;
+    } else if (isLogged != null) {
+      route = AppRoutes.staffHome;
+    } else {
+      route = AppRoutes.login;
+    }
+    Navigator.pushReplacementNamed(context, route);
+  }
 
   @override
   Widget build(BuildContext context) {
-    var isLogged = SharedPrefs.getDta(key: 'token');
-    var isDriverLogged = SharedPrefs.getDta(key: 'driver_token');
-
-
-
-    Future.delayed(const Duration(seconds: 5), () {
-
-      if(isDriverLogged!=null){
-        Navigator.pushReplacementNamed(
-            context,AppRoutes.home);
-      }else if(isLogged!=null){
-        Navigator.pushReplacementNamed(
-            context,AppRoutes.staffHome);
-      }
-      else {
-        Navigator.pushReplacementNamed(
-            context,AppRoutes.login);
-      }
-
-
-    });
-
     return Scaffold(
       body: Center(
-        child:Column(
+        child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Image.asset(AppImages.logo,width: 100.w,height: 130.h,),
-            Text('مكتب أجوان',style: TextStyle(
-                fontFamily:AppTexts.fontFamily,
+            Image.asset(
+              AppImages.logo,
+              width: 100.w,
+              height: 130.h,
+            ),
+            Text(
+              'مكتب أجوان',
+              style: TextStyle(
+                fontFamily: AppTexts.fontFamily,
                 fontSize: AppSizes.fontSize24.sp,
                 fontWeight: FontWeight.w700,
-                color: AppColors.textPrimaryColor
-            ),)
-         ]
-        )
+                color: AppColors.textPrimaryColor,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

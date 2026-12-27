@@ -31,7 +31,7 @@ class SharedPrefs {
   static String? getString(String key){
     return _sharedPrefs.getString(key);
   }
-  static dynamic getDta({
+  static dynamic getData({
     required String key,
   }){
     return  _sharedPrefs.get(key);

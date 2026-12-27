@@ -1,4 +1,4 @@
-import 'package:delivery/features/home/domain/entites/order_entity.dart';
+import 'package:delivery/features/home/domain/entities/order_entity.dart';
 
 import '../../../auth/data/remote/model/user_model.dart';
 class OrderModel extends OrderEntity{

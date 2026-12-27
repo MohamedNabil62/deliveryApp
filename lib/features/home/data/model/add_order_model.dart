@@ -1,4 +1,4 @@
-import 'package:delivery/features/home/domain/entites/add_order_entity.dart';
+import 'package:delivery/features/home/domain/entities/add_order_entity.dart';
 
 class AddOrderModel extends AddOrderEntity{
   const AddOrderModel({required super.status, required super.message});

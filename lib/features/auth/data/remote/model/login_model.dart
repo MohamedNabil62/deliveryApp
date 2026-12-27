@@ -1,6 +1,6 @@
 import 'package:delivery/features/auth/data/remote/model/user_model.dart';
-import 'package:delivery/features/auth/domain/entites/driver_login_entity.dart';
-import 'package:delivery/features/auth/domain/entites/login_entity.dart';
+import 'package:delivery/features/auth/domain/entities/driver_login_entity.dart';
+import 'package:delivery/features/auth/domain/entities/login_entity.dart';
 
 class LoginModel extends LoginEntity{
   const LoginModel({
